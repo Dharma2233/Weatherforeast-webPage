@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Flip App</title>
+  <link rel="stylesheet" href="weather.css">
+</head>
+<body>
+
+  <div class="flip-card" id="flipCard">
+    <div class="flip-inner">
+
+      <div class="card-face card-front">
+        <h1 style="color: rgb(43, 38, 75);">Weather App</h1>
+        <p id="errorMessage"></p>
+        <p style="color: rgb(17, 12, 85);">Enter your city to check the weather</p>
+
+        <input type="text" id="cityInput" placeholder="Enter city">
+        <button id="searchBtn">Search Weather</button>
+      </div>
+
+      <div class="card-face card-back">
+        <h2 id="cityName">City</h2>
+        <h1 id="temperature">--°C</h1>
+        <p id="condition">Weather condition</p>
+
+        <div class="weather-details">
+          <p id="humidity">Humidity: --</p>
+          <p id="wind">Wind: --</p>
+          <p id="feelsLike">Feels like: --</p>
+        </div>
+
+        <button id="backBtn">Search Again</button>
+      </div>
+
+    </div>
+    
+  </div>
+
+  <script src="weather.js"></script>
+</body>
+</html>

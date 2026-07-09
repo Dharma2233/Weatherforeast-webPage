@@ -1,0 +1,153 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
+    url('https://i.pinimg.com/736x/21/3d/e4/213de49e980f8c1c40da791a8a07588a.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.flip-card {
+  width: 90%;
+  max-width: 430px;
+  height: 520px;
+  perspective: 1200px;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.9s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 35px;
+  border-radius: 30px;
+  backface-visibility: hidden;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.card-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card-front h1 {
+  font-size: 36px;
+}
+
+.card-front p {
+  font-size: 16px;
+  opacity: 90%;
+}
+
+.card-front input {
+  padding: 15px 18px;
+  border: none;
+  outline: none;
+  opacity: 90%;
+  border-radius: 30px;
+  color: black;
+  font-size: 16px;
+  text-align: center;
+}
+
+.card-front button,
+#backBtn {
+  padding: 15px 20px;
+  border: none;
+  border-radius: 30px;
+  background: #111827;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card-front button:hover,
+#backBtn:hover {
+  background: #36569b;
+  transform: scale(1.04);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+#cityName {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+#temperature {
+  font-size: 70px;
+  margin-bottom: 8px;
+}
+
+#condition {
+  font-size: 21px;
+  text-transform: capitalize;
+  margin-bottom: 25px;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.weather-details p {
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 16px;
+}
+#errorMessage {
+  color: #ff4d4d;
+  font-weight: 700;
+  min-height: 22px;
+}
+
+@media (max-width: 480px) {
+  .flip-card {
+    height: 540px;
+  }
+
+  .card-face {
+    padding: 25px;
+  }
+
+  #temperature {
+    font-size: 56px;
+  }
+}
